@@ -1,0 +1,21 @@
+{
+  "titre": "Petit pain bacon",
+  "date": "2017-09-05",
+  "rubriques": [
+    "Plat › Quiches, pizzas & tartes",
+    "Entrée › Bouchées, wraps & prez indiv"
+  ],
+  "airfryer": false,
+  "mots_cles": [
+    "bacon",
+    "pain",
+    "oeuf",
+    "gruyère",
+    "fromage blanc"
+  ],
+  "photo": "/img/petit-pain-bacon.jpg",
+  "intro": "",
+  "ingredients": "4 petits pains précuits ( 300 gr environ )\n2 oeufs\n200 gr de fromage blanc\n100 gr d'allumettes de bacon\n50 gr de gruyère\nsel, poivre",
+  "preparation": "Préchauffer le four à 170 degrés\nMélanger les oeufs, le fromages blanc. Ajouter le bacon, le gruyère sel et poivre\nRépartir dans les petits pains préalablement creusés. Enfourner 20 min puis quelques minutes en position grill",
+  "source": "https://babayecuisine.canalblog.com/archives/2017/09/05/35649779.html"
+}

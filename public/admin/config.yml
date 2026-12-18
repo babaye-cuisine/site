@@ -1,0 +1,71 @@
+# Administration des recettes (Decap CMS)
+# Chaque recette est une fiche dans content/recettes/ ; un enregistrement
+# met le site à jour automatiquement en une minute environ.
+backend:
+  name: github
+  repo: babaye-cuisine/site
+  branch: main
+  commit_messages:
+    create: "Nouvelle recette : {{slug}}"
+    update: "Recette modifiée : {{slug}}"
+    delete: "Recette supprimée : {{slug}}"
+    uploadMedia: "Photo ajoutée : {{path}}"
+    deleteMedia: "Photo supprimée : {{path}}"
+
+locale: fr
+site_url: https://babaye-cuisine.netlify.app
+display_url: https://babaye-cuisine.netlify.app
+media_folder: public/img
+public_folder: /img
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: recettes
+    label: Recettes
+    label_singular: Recette
+    description: "Ajoute, modifie ou supprime une recette. Le site se met à jour environ une minute après l'enregistrement."
+    folder: content/recettes
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{titre}} · {{date | date('DD/MM/YYYY')}}"
+    sortable_fields: [date, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - name: rubriques
+        label: Rubriques
+        hint: "Une ou plusieurs."
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - "Apéritif › Chauds"
+          - "Apéritif › Froids"
+          - "Apéritif › Boissons"
+          - "Entrée › Soupes"
+          - "Entrée › Salades"
+          - "Entrée › Bouchées, wraps & prez indiv"
+          - "Plat › Viandes"
+          - "Plat › Poissons"
+          - "Plat › Quiches, pizzas & tartes"
+          - "Plat › Pâtes"
+          - "Plat › Légumes"
+          - "Plat › Sauces"
+          - "Dessert › Glaces"
+          - "Dessert › Verrines & mignardises"
+          - "Dessert › Tartes & gâteaux"
+          - "Pains, pâtes & brioches › Pains, pâtes & brioches"
+      - { name: airfryer, label: "Recette à l'airfryer", widget: boolean, default: false, required: false }
+      - { name: mots_cles, label: "Mots-clés", hint: "Séparés par des virgules : courgette, chèvre, gratin", widget: list, required: false }
+      - { name: photo, label: Photo, widget: image, required: false, choose_url: false }
+      - { name: intro, label: "Petit mot d'introduction", widget: text, required: false }
+      - { name: ingredients, label: "Ingrédients", hint: "Un par ligne. Pour un sous-titre, une ligne courte qui finit par « : » (ex. Pour la pâte :)", widget: text }
+      - { name: preparation, label: "Préparation", hint: "Une étape par ligne.", widget: text }
+      - { name: source, label: "Lien vers l'ancien blog", widget: hidden, required: false }

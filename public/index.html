@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babaye Cuisine</title>
+<meta name="description" content="Babaye Cuisine : recettes maison simples et gourmandes, avec ou sans Thermomix. Apéritifs, entrées, plats, desserts, pains et brioches, airfryer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5faf2,#0f2219);--card:light-dark(#ffffff,#17301f);--ink:light-dark(#1f3a2b,#eef6ea);--soft:light-dark(#687f70,#a9c0ae);
+--green:light-dark(#2f6a46,#1b412b);--leaf:light-dark(#3a8256,#7ccb96);--tint:light-dark(#e5f1df,#1b3a28);--line:light-dark(#d5e7cd,#2a4a37);
+--yel:#ffcf5c;--ora:#ff9f6e;--red:#ec5a72;--pink:light-dark(#ffe0e5,#4a2430);--dark:#1f3a2b;
+--p-yel:light-dark(#fff2c9,#4a3d17);--p-ora:light-dark(#ffe3d3,#4a2c1d);--p-red:light-dark(#ffdde3,#4a2430);--p-grn:light-dark(#dff0d6,#1f4430);
+--shadow:0 6px 20px -10px light-dark(rgba(47,106,70,.35),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;line-height:1.08;margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+.hand{font-family:Caveat,cursive;font-weight:700}
+
+/* hero */
+.hero{background:var(--green);color:#fff;position:relative;padding:22px 0 70px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 26C150 4 300 4 450 22s300 22 450 4 225-14 300-4V46H0Z'/%3E%3C/svg%3E") center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 26C150 4 300 4 450 22s300 22 450 4 225-14 300-4V46H0Z'/%3E%3C/svg%3E") center/100% 100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Caveat,cursive;font-weight:700;font-size:40px;line-height:1;text-decoration:none;color:#fff}
+.logo b{color:var(--yel);font-weight:700}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;margin-top:18px}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:18px;opacity:.92;margin:14px 0 22px;max-width:34em}
+.stats{display:flex;gap:26px;margin-top:20px}
+.stats div{font-size:15px;opacity:.9}
+.stats strong{display:block;font-family:Caveat,cursive;font-size:40px;line-height:.9;color:var(--yel)}
+.art{width:100%;max-width:400px;justify-self:center;display:block;margin:0;aspect-ratio:1;border-radius:50%;padding:12px;background:#fff;box-shadow:0 0 0 10px rgba(255,255,255,.12),0 24px 50px -20px rgba(0,0,0,.55);position:relative}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.art::after{content:"✦";position:absolute;top:2%;right:6%;font-size:34px;color:var(--yel);line-height:1}
+.art::before{content:"♥";position:absolute;bottom:6%;left:2%;font-size:28px;color:var(--red);line-height:1;z-index:1}
+
+/* search */
+.find{position:sticky;top:0;z-index:10;padding:10px 0;transition:background .2s,box-shadow .2s}
+.find.stuck{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.hero .find{position:static;padding:0}
+.sbox{display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px 5px 5px 20px;gap:8px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35);max-width:620px}
+.sbox svg{flex:none;color:var(--red)}
+.sbox input{flex:1;border:0;background:none;color:var(--dark);font-size:17px;padding:11px 4px;outline:none}
+.sbox button{border:0;background:var(--p-red);color:var(--dark);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:800}
+.keys{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.keys button{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;min-height:38px;padding:0 15px;cursor:pointer;font-size:14.5px;font-weight:700}
+.keys button:hover{background:rgba(255,255,255,.28)}
+.keys button[aria-pressed=true]{background:var(--yel);color:var(--dark)}
+.keys .air{background:var(--red)}
+.keys .air[aria-pressed=true]{background:#fff;color:var(--red)}
+#bar{display:none}
+#bar .sbox{box-shadow:none;border:2px solid var(--line);max-width:none}
+
+/* menu pastilles */
+.pills{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 14px;margin:-26px 0 0;position:relative;z-index:2;scrollbar-width:none;justify-content:center}
+.pill{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;width:104px;text-align:center;font-weight:800;font-size:14.5px;line-height:1.2}
+.pill span.ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow);border:4px solid var(--card);transition:transform .2s}
+.pill:hover span.ic{transform:translateY(-4px) rotate(-4deg)}
+.pill small{display:block;font-family:Caveat,cursive;font-size:19px;color:var(--red);font-weight:700}
+.ic svg{width:44px;height:44px}
+
+.result{padding:12px 0 0;font-size:17px;color:var(--soft);text-align:center;min-height:30px}
+.result b{color:var(--ink)}
+.result button{border:0;background:none;color:var(--red);font-weight:800;cursor:pointer;text-decoration:underline;padding:8px}
+
+/* sections */
+.menu{padding:30px 0 6px}
+.mh{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.mh .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mh .ic svg{width:30px;height:30px}
+.mh h2{font-size:clamp(30px,4vw,42px)}
+.mh .hand{font-size:26px;color:var(--red);transform:rotate(-3deg);margin-left:4px}
+.rowh{display:flex;align-items:center;gap:10px;margin:16px 0 8px;flex-wrap:wrap}
+.rowh h3{font-family:Nunito,sans-serif;font-weight:800;font-size:18px}
+.rowh .n{background:var(--tint);color:var(--leaf);font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px}
+.rowh .sp{flex:1}
+.rowh button{border:0;background:none;cursor:pointer;font-weight:800;color:var(--leaf);min-height:40px;padding:0 6px}
+.rowh .arr{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);color:var(--ink);padding:0;font-size:18px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin:0 -4px;scrollbar-width:thin}
+.track>.card{flex:0 0 clamp(158px,19vw,212px);scroll-snap-align:start}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:18px;padding:6px 0 18px}
+
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 14px 30px -14px rgba(236,90,114,.55)}
+.cph{aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cph svg{width:46%;height:46%;opacity:.9}
+.cph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(currentColor 1.2px,transparent 1.6px);background-size:16px 16px;opacity:.13}
+.cph:has(img)::before{display:none}
+.ct{padding:10px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ct h4{margin:0;font-size:15px;line-height:1.3;font-weight:800}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:800;background:var(--p-red);color:var(--red);border-radius:999px;padding:2px 9px}
+mark{background:var(--yel);color:var(--dark);border-radius:4px;padding:0 2px}
+.empty{padding:30px 0 60px;font-size:19px;color:var(--soft);text-align:center}
+
+/* drawer */
+.veil{position:fixed;inset:0;background:rgba(15,34,25,.5);backdrop-filter:blur(3px);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.open .veil{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(660px,100%);background:var(--bg);z-index:21;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain;border-radius:28px 0 0 28px}
+.open .drawer{transform:none}
+.open{overflow:hidden}
+.dtop{position:sticky;top:0;display:flex;padding:12px;z-index:2;pointer-events:none}
+.dtop button{pointer-events:auto;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:800;box-shadow:var(--shadow)}
+.dimg{margin-top:-68px;height:clamp(230px,42vh,360px);overflow:hidden;display:grid;place-items:center;position:relative}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dimg img.bg{filter:blur(22px) saturate(1.1) brightness(.85);transform:scale(1.15)}
+.dimg img.fg{object-fit:contain;inset:auto;top:10px;bottom:34px;left:0;right:0;height:auto;max-height:calc(100% - 44px);margin:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.dimg svg{width:30%;height:30%}
+.dimg.none{aspect-ratio:auto;height:210px}
+.dbody{padding:24px 28px 48px;margin-top:-26px;background:var(--bg);border-radius:28px 28px 0 0;position:relative}
+.crumb{font-weight:800;font-size:14px;color:var(--red)}
+.dbody h1{font-size:clamp(32px,5vw,44px);margin:6px 0 8px}
+.date{color:var(--soft);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+.tags button{border:0;background:var(--p-yel);color:var(--ink);border-radius:999px;padding:0 13px;min-height:34px;cursor:pointer;font-size:14px;font-weight:700}
+.tags button:hover{background:var(--yel);color:var(--dark)}
+.dbody h2{font-size:28px;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.dbody h2 .hand{font-size:22px;color:var(--red);font-weight:700}
+.ingbox{background:var(--card);border-radius:22px;padding:8px 20px 12px;box-shadow:var(--shadow)}
+.ing{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:24px}
+.ing li{break-inside:avoid}
+.ing label{display:flex;gap:11px;align-items:flex-start;padding:8px 0;cursor:pointer;border-bottom:1px dashed var(--line)}
+.ing input{width:21px;height:21px;margin-top:2px;accent-color:var(--red);flex:none}
+.ing input:checked+span{text-decoration:line-through;opacity:.5}
+.dbody h4{margin:14px 0 2px;color:var(--leaf);font-size:15px;font-weight:800;column-span:all}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding-bottom:16px}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50% 50% 50% 14px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.steps p{margin:6px 0 0}
+.intro{font-size:17.5px;margin:14px 0 0;font-style:italic}
+.src{font-size:14px;color:var(--soft);margin-top:28px}
+
+/* admin */
+.alink{color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 16px}
+.alink:hover{background:rgba(255,255,255,.12)}
+.admin-on .find,.admin-on .pills,.admin-on .hgrid{display:none}
+.admin-on .hero{padding-bottom:50px}
+#admin{padding:26px 0 40px}
+.ahead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ahead h2{font-size:clamp(32px,4vw,42px);color:var(--leaf)}
+.aback{font-weight:700;color:var(--leaf);padding:10px 0}
+.aacts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bnew{font-size:16px}
+.alhead #aq{margin-left:auto}
+.anote{color:var(--soft)}
+.aform{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:22px;display:grid;gap:14px;margin:10px 0 30px}
+.aform h3{font-size:28px}
+.aform label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.aform small{font-weight:400;color:var(--soft)}
+.aform input:not([type=checkbox]):not([type=file]),.aform textarea,#aq{font:16px/1.45 Nunito,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;width:100%}
+.aform textarea{resize:vertical}
+.frow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0}
+legend{font-weight:700;font-size:15px;padding:0 6px}
+.fmenus{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:2px 14px}
+.fmenus b{grid-column:1/-1;font-size:13px;color:var(--leaf);margin-top:8px}
+.aform .chk{display:flex;gap:8px;align-items:center;font-weight:400;min-height:36px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--leaf)}
+.fphoto{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pprev{width:120px;aspect-ratio:4/3;border-radius:12px;background:var(--bg) center/cover;border:1.5px dashed var(--line);flex:none}
+.factions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bmain,.bsec,.rb{border:0;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer;font-weight:800}
+.bmain{background:var(--red);color:#fff}
+.bmain:disabled{opacity:.6;cursor:wait}
+.bsec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+#fmsg{font-weight:700}
+#fmsg.ok{color:var(--leaf)}#fmsg.err{color:var(--red)}
+.alhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.alhead h3{font-size:28px}
+#aq{max-width:320px}
+#arows{list-style:none;margin:0;padding:0}
+#arows li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#arows .nm{flex:1 1 200px;font-size:15px}
+#arows .nm small{display:block;color:var(--soft)}
+.st{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--yel);color:var(--dark)}
+.st.hid{background:var(--line);color:var(--ink)}
+.rb{min-height:38px;padding:0 14px;font-size:14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.rb.danger{border-color:var(--red);color:var(--red)}
+.rb.danger.armed{background:var(--red);color:#fff}
+#bar.show{display:block}
+#bar.show .sbox{max-width:620px;margin:0 auto}
+footer{background:var(--green);color:#fff;margin-top:50px;padding:46px 0 30px;font-size:15px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:40px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V14C1050 34 900 36 750 20S450 0 300 14 75 30 0 18Z'/%3E%3C/svg%3E") center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V14C1050 34 900 36 750 20S450 0 300 14 75 30 0 18Z'/%3E%3C/svg%3E") center/100% 100%}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:240px;order:-1;margin-top:4px}
+ .pills{justify-content:flex-start}
+ .dbody{padding:20px 18px 44px}
+ .drawer{border-radius:0}
+ .cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cgrid .card{border-radius:18px}
+ .cgrid .cph{aspect-ratio:4/3}
+ .cgrid .ct{padding:8px 10px 11px;gap:4px}
+ .cgrid .ct h4{font-size:13.5px}
+ .cgrid .badge{font-size:10.5px;padding:1px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="logo" href="#">Babaye <b>Cuisine</b></a></div>
+  <div class="hgrid">
+    <div>
+      <h1>Des recettes maison, <em>simples et gourmandes</em></h1>
+      <p>La cuisine de tous les jours, avec ou sans Thermomix : apéros, petits plats en famille et douceurs sucrées.</p>
+      <div class="find" id="findHero">
+        <form class="sbox" id="sf" role="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Poulet courgette, chocolat, lardons…" aria-label="Rechercher une recette par mots-clés">
+          <button type="button" id="clear" hidden>Effacer</button>
+        </form>
+        <div class="keys" id="keys" aria-label="Mots-clés rapides"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <figure class="art"><img src="img/hero-tarte-spirale.jpg" alt="Tarte spirale aux courgettes, carottes et jambon" width="600" height="600"></figure>
+  </div>
+</div></header>
+
+<nav class="pills" id="jump" aria-label="Menus"></nav>
+
+<div class="find" id="bar" aria-hidden="true"><div class="wrap">
+  <form class="sbox" id="sf2" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q2" type="search" autocomplete="off" placeholder="Chercher une recette…" aria-label="Rechercher une recette" tabindex="-1">
+  </form>
+</div></div>
+
+<main class="wrap">
+  <div id="pub">
+    <div class="result" id="result" aria-live="polite">Chargement des recettes…</div>
+    <div id="menus"></div>
+  </div>
+
+</main>
+
+<footer><div class="wrap">
+  <div><div class="logo">Babaye <b>Cuisine</b></div>Cuisine originale et familiale, avec ou sans Thermomix.</div>
+  <div>Recettes reprises du blog <a href="https://babayecuisine.canalblog.com">babayecuisine.canalblog.com</a></div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Recette"></aside>
+
+<script>
+{
+const ICONS = {
+  apero: '<path d="M5 4h14l-7 8z"/><path d="M12 12v7M8 20h8"/><circle cx="14.5" cy="6.5" r="1.3"/>',
+  entree: '<path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M9 3.5c-1 1.5 1 2.5 0 4.5M13 3.5c-1 1.5 1 2.5 0 4.5M17 5c-.7 1 .7 1.8 0 3"/>',
+  plat: '<path d="M4.5 10h15v6a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z"/><path d="M2 10h20M9.5 7h5M12 5v2"/>',
+  dessert: '<path d="M6.5 13h11l-1.6 7H8.1z"/><path d="M5.5 13a3 3 0 0 1 1.2-5.4 4.5 4.5 0 0 1 8.3-1.4 3.6 3.6 0 0 1 3.5 3 2.6 2.6 0 0 1 0 3.8"/><circle cx="12" cy="3.6" r="1.3"/>',
+  pain: '<path d="M4 12a8 5.5 0 0 1 16 0v7H4z"/><path d="M8 9.5l1.8 2.8M11.6 8.6l1.8 2.8M15.2 9.5l1.4 2.2"/>',
+  air: '<rect x="5" y="3" width="14" height="18" rx="4"/><circle cx="12" cy="10.5" r="3.6"/><path d="M12 7v7M8.5 10.5h7M9 17.5h6"/>',
+};
+const svg = (k, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+// [menu, pastel background, accent, icon, sub-rubriques]
+const MENUS = [
+  ['Apéritif', 'var(--p-yel)', '#d99a0b', 'apero', ['Chauds','Froids','Boissons']],
+  ['Entrée', 'var(--p-ora)', '#e8743f', 'entree', ['Soupes','Salades','Bouchées, wraps & prez indiv']],
+  ['Plat', 'var(--p-grn)', 'var(--leaf)', 'plat', ['Viandes','Poissons','Quiches, pizzas & tartes','Pâtes','Légumes','Sauces']],
+  ['Dessert', 'var(--p-red)', 'var(--red)', 'dessert', ['Glaces','Verrines & mignardises','Tartes & gâteaux']],
+  ['Pains, pâtes & brioches', 'var(--p-yel)', '#c98a2b', 'pain', ['Pains, pâtes & brioches']],
+  ['Airfryer', 'var(--p-red)', 'var(--red)', 'air', ['Airfryer']],
+];
+const id = s => 'm-' + norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : '';
+const menuOf = r => MENUS.find(x => x[0] === r.places[0]?.[0]) || MENUS[2];
+const PASTELS = [['var(--p-yel)', '#d99a0b'], ['var(--p-ora)', '#e8743f'], ['var(--p-red)', 'var(--red)'], ['var(--p-grn)', 'var(--leaf)']];
+const LOCAL = /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
+const pic = (src, w) => !src || LOCAL || /^https?:/.test(src) ? src : `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}`;
+const hash = t => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const art = r => { const ic = menuOf(r)[3], h = hash(r.slug), [bg, ac] = PASTELS[h % 4];
+  return { bg, ac, html: r.img ? `<img src="${esc(pic(r.img, 420))}" alt="" loading="lazy">` : svg(ic, ac).replace('<svg ', `<svg style="transform:rotate(${(h % 25) - 12}deg)" `) }; };
+let R = [], bySlug = {}, q = '', air = false, KEYS = [], openBox = new Set();
+
+function words(){ return norm(q).split(/[\s,;]+/).filter(w => w.length > 1); }
+function hl(title, ws){
+  if (!ws.length) return esc(title);
+  // highlight on the accent-free copy, map back by index (NFD keeps lengths for most French letters once recomposed)
+  const n = norm(title); const marks = new Array(title.length).fill(false);
+  if (n.length === title.length) ws.forEach(w => { let i = -1; while ((i = n.indexOf(w, i + 1)) > -1) for (let k = i; k < i + w.length; k++) marks[k] = true; });
+  let out = '', on = false;
+  [...title].forEach((ch, i) => { if (marks[i] !== on) { out += marks[i] ? '<mark>' : '</mark>'; on = marks[i]; } out += esc(ch); });
+  return out + (on ? '</mark>' : '');
+}
+const card = (r, ws, inAir) => { const a = art(r); return `<a class="card" href="#${esc(r.slug)}">
+  <div class="cph" style="background:${a.bg};color:${a.ac}">${a.html}</div>
+  <div class="ct"><h4>${hl(r.title, ws)}</h4>${r.air && !inAir ? '<span class="badge">Airfryer</span>' : ''}</div></a>`; };
+
+function render(){
+  const ws = words();
+  const hit = R.filter(r => (!air || r.air) && ws.every(w => r._s.includes(w)));
+  const groups = MENUS.map(([m, bg, ac, ic, subs]) => {
+    const inMenu = m === 'Airfryer' ? hit.filter(r => r.air) : hit.filter(r => r.places.some(p => p[0] === m));
+    const boxes = subs.map(s => [s, m === 'Airfryer' ? inMenu : inMenu.filter(r => r.places.some(p => p[0] === m && p[1] === s))]).filter(b => b[1].length);
+    return { m, bg, ac, ic, n: inMenu.length, boxes };
+  }).filter(g => g.n && !(g.m === 'Airfryer' && air));
+  const filtering = ws.length || air;
+  $('result').innerHTML = filtering
+    ? `<b>${hit.length}</b> recette${hit.length > 1 ? 's' : ''}${ws.length ? ` pour « ${esc(q.trim())} »` : ''}${air ? ' à l’airfryer' : ''} <button id="reset">Tout revoir</button>`
+    : '';
+  $('reset')?.addEventListener('click', reset);
+  $('menus').innerHTML = groups.length ? groups.map(g => `
+    <section class="menu" id="${id(g.m)}">
+      <div class="mh"><span class="ic" style="background:${g.bg}">${svg(g.ic, g.ac)}</span><h2>${esc(g.m)}</h2><span class="hand">${g.n} recette${g.n > 1 ? 's' : ''}</span></div>
+      ${g.boxes.map(([s, list]) => {
+        const k = g.m + s, grid = filtering || openBox.has(k) || list.length <= 4;
+        return `<div class="row">
+          <div class="rowh">${g.boxes.length > 1 || s !== g.m ? `<h3>${esc(s)}</h3><span class="n">${list.length}</span>` : ''}<span class="sp"></span>
+            ${!filtering && list.length > 4 ? `${grid ? '' : '<button class="arr" data-dir="-1" aria-label="Précédentes">‹</button><button class="arr" data-dir="1" aria-label="Suivantes">›</button>'}<button class="all" data-box="${esc(k)}">${grid ? 'Réduire' : `Tout voir →`}</button>` : ''}
+          </div>
+          <div class="${grid ? 'cgrid' : 'track'}">${list.map(r => card(r, ws, g.m === 'Airfryer')).join('')}</div>
+        </div>`; }).join('')}
+    </section>`).join('')
+    : `<p class="empty">Aucune recette ne contient tous ces mots. Essayez avec un seul mot-clé, ou un autre.</p>`;
+  $('jump').innerHTML = groups.map(g => `<a class="pill" href="#${id(g.m)}"><span class="ic" style="background:${g.bg}">${svg(g.ic, g.ac)}</span>${esc(g.m)}<small>${g.n}</small></a>`).join('');
+  $('clear').hidden = !q;
+  for (const f of ['q', 'q2']) if (document.activeElement !== $(f) && $(f).value !== q) $(f).value = q;
+  document.querySelectorAll('#keys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === '__air' ? air : ws.length === 1 && norm(b.dataset.k) === ws[0]));
+}
+function reset(){ q = ''; air = false; $('q').value = ''; $('q2').value = ''; render(); }
+
+function lines(arr){
+  let out = '<ul class="ing">', n = 0;
+  for (const l of arr) out += l.startsWith('## ') ? `<h4>${esc(l.slice(3))}</h4>` : `<li><label><input type="checkbox" id="c${n++}"><span>${esc(l)}</span></label></li>`;
+  return out + '</ul>';
+}
+function openRecipe(r){
+  const steps = r.steps.map(l => l.startsWith('## ') ? `</ol><h4>${esc(l.slice(3))}</h4><ol class="steps">` : `<li><p>${esc(l)}</p></li>`).join('');
+  $('drawer').innerHTML = `
+    <div class="dtop"><button id="dback" aria-label="Fermer">← Retour</button></div>
+    <div class="dimg ${r.img ? '' : 'none'}" style="background:${menuOf(r)[1]}">${r.img ? `<img class="bg" src="${esc(pic(r.img, 120))}" alt=""><img class="fg" src="${esc(pic(r.img, 1000))}" alt="${esc(r.title)}">` : svg(menuOf(r)[3], menuOf(r)[2])}</div>
+    <div class="dbody">
+      <div class="crumb">${r.places.map(p => esc(p[0]) + (p[1] !== p[0] ? ' › ' + esc(p[1]) : '')).join(' · ')}${r.air ? ' · Airfryer' : ''}</div>
+      <h1>${esc(r.title)}</h1>
+      <div class="date">Publiée le ${esc(fmtDate(r.date))}</div>
+      ${r.tags.length ? `<div class="tags">${r.tags.map(t => `<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${r.intro.map(p => `<p class="intro">${esc(p)}</p>`).join('')}
+      ${r.ingredients.length ? `<h2>Ingrédients <span class="hand">à cocher</span></h2><div class="ingbox">${lines(r.ingredients)}</div>` : ''}
+      <h2>Préparation</h2><ol class="steps">${steps}</ol>
+      ${r.source ? `<p class="src">Recette publiée à l'origine sur <a href="${esc(r.source)}">le blog Babaye Cuisine</a>.</p>` : ''}
+    </div>`;
+  document.body.classList.add('open');
+  $('drawer').scrollTop = 0;
+  $('dback').focus();
+  $('dback').addEventListener('click', close);
+  $('drawer').querySelectorAll('.tags button').forEach(b => b.addEventListener('click', () => { q = b.dataset.t; $('q').value = q; air = false; close(); render(); }));
+}
+function close(){ if (location.hash.length > 1 && bySlug[decodeURIComponent(location.hash.slice(1))]) history.replaceState(null, '', location.pathname + location.search); document.body.classList.remove('open'); }
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'admin') { location.replace('/admin/'); return; }
+  if (bySlug[h]) openRecipe(bySlug[h]); else document.body.classList.remove('open');
+}
+
+$('q').addEventListener('input', e => { q = e.target.value; $('q2').value = q; render(); });
+$('q2').addEventListener('input', e => { q = e.target.value; $('q').value = q; render(); });
+$('sf2').addEventListener('submit', e => { e.preventDefault(); $('q2').blur(); });
+const heroIO = new IntersectionObserver(([en]) => { const show = !en.isIntersecting; $('bar').classList.toggle('show', show); $('bar').classList.toggle('stuck', show); $('bar').setAttribute('aria-hidden', !show); $('q2').tabIndex = show ? 0 : -1; });
+heroIO.observe($('sf'));
+$('sf').addEventListener('submit', e => { e.preventDefault(); $('q').blur(); $('menus').scrollIntoView({behavior:'smooth'}); });
+$('clear').addEventListener('click', () => { q = ''; $('q').value = ''; render(); $('q').focus(); });
+$('keys').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k === '__air') air = !air;
+  else { q = norm(q.trim()) === norm(b.dataset.k) ? '' : b.dataset.k; $('q').value = q; }
+  render();
+});
+$('menus').addEventListener('click', e => {
+  const arr = e.target.closest('.arr');
+  if (arr) { const t = arr.closest('.row').querySelector('.track'); t.scrollBy({left: arr.dataset.dir * t.clientWidth * .85, behavior: 'smooth'}); return; }
+  const b = e.target.closest('.all'); if (!b) return;
+  const k = b.dataset.box; openBox.has(k) ? openBox.delete(k) : openBox.add(k); render();
+  if (!openBox.has(k)) document.querySelector(`[data-box="${CSS.escape(k)}"]`)?.closest('.row').scrollIntoView({block: 'nearest'});
+});
+$('veil').addEventListener('click', close);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('open')) close(); });
+addEventListener('hashchange', route);
+
+/* ---------- data: recettes.json, assemblé à la mise en ligne à partir des fiches de l'admin ---------- */
+let BASE = [], baseBySlug = {}, DOCS = {}, loaded = false;
+const SUBS = MENUS.filter(m => m[0] !== 'Airfryer').flatMap(([m, , , , subs]) => subs.map(s => [m, s]));
+const strs = a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+function fromDoc(slug, d){
+  const base = baseBySlug[slug];
+  const places = Array.isArray(d.places) ? d.places.filter(p => Array.isArray(p) && SUBS.some(s => s[0] === p[0] && s[1] === p[1])) : [];
+  return {
+    slug, title: typeof d.title === 'string' && d.title.trim() ? d.title.trim() : (base?.title || 'Sans titre'),
+    date: typeof d.date === 'string' ? d.date.slice(0, 10) : (base?.date || ''),
+    tags: strs(d.tags), intro: strs(d.intro), ingredients: strs(d.ingredients), steps: strs(d.steps),
+    places: places.length ? places : (base?.places || [['Plat', 'Viandes']]), air: !!d.air,
+    img: typeof d.imgId === 'string' && /^[\w.-]+$/.test(d.imgId) ? '/_blob/' + d.imgId : (base?.img || null),
+    imgId: typeof d.imgId === 'string' ? d.imgId : null,
+    source: base?.source || '',
+  };
+}
+function rebuild(){
+  const out = [];
+  for (const b of BASE) { const d = DOCS[b.slug]; if (d?.hidden) continue; out.push(d && d.title ? fromDoc(b.slug, d) : b); }
+  for (const [slug, d] of Object.entries(DOCS)) if (!baseBySlug[slug] && !d.hidden && d.title) out.push(fromDoc(slug, d));
+  out.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  R = out; bySlug = {};
+  const tagCount = {};
+  R.forEach(r => {
+    bySlug[r.slug] = r;
+    r._s = norm([r.title, ...r.places.flat(), ...r.tags, ...r.ingredients].join(' '));
+    new Set(r.tags.map(t => t.toLowerCase().trim())).forEach(t => { if (t.length > 2) tagCount[t] = (tagCount[t] || 0) + 1; });
+  });
+  KEYS = Object.entries(tagCount).filter(([t]) => !/airfryer|thermomix|recette|facile|rapide/.test(t)).sort((a, b) => b[1] - a[1]).slice(0, 18).map(x => x[0]);
+  $('keys').innerHTML = `<button class="air" data-k="__air">Airfryer</button>` + KEYS.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  const nMenus = new Set(R.flatMap(r => r.places.map(p => p[1]))).size;
+  $('stats').innerHTML = `<div><strong>${R.length}</strong>recettes</div><div><strong>${nMenus}</strong>rubriques</div>`;
+  render();
+  if (document.body.classList.contains('open')) { const h = decodeURIComponent(location.hash.slice(1)); if (bySlug[h]) openRecipe(bySlug[h]); }
+}
+
+fetch('recettes.json').then(r => r.json()).then(data => {
+  BASE = data; BASE.forEach(r => baseBySlug[r.slug] = r);
+  loaded = true; rebuild(); route();
+}).catch(() => { $('result').textContent = 'Impossible de charger les recettes.'; });
+
+}
+</script>
+
+</body>
+</html>

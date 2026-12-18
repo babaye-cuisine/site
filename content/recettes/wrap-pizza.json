@@ -1,0 +1,22 @@
+{
+  "titre": "Wrap pizza",
+  "date": "2019-01-30",
+  "rubriques": [
+    "Plat › Quiches, pizzas & tartes",
+    "Entrée › Bouchées, wraps & prez indiv"
+  ],
+  "airfryer": false,
+  "mots_cles": [
+    "tomate",
+    "wrap",
+    "pizza",
+    "gruyère",
+    "jambon",
+    "tortilla"
+  ],
+  "photo": "/img/wrap-pizza.jpg",
+  "intro": "",
+  "ingredients": "4 galettes tortillas\nSauce tomate à pizza\n4 tranches de jambon\ngruyère",
+  "preparation": "Sur les galettes étaller un peu de sauce tomate, pauser une tranche de jambon et parsemer de gruyère\nRouler et piquer en travers le wrap à l'aide d'un pic en bois ou pic à brochette\nEnfourner à four froid à 200 degrés pendant 15 min",
+  "source": "https://babayecuisine.canalblog.com/archives/2019/01/30/37062607.html"
+}

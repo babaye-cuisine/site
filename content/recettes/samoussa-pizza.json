@@ -1,0 +1,19 @@
+{
+  "titre": "Samoussa pizza",
+  "date": "2023-10-22",
+  "rubriques": [
+    "Entrée › Bouchées, wraps & prez indiv"
+  ],
+  "airfryer": false,
+  "mots_cles": [
+    "wrap",
+    "pizza",
+    "samoussa",
+    "jambon"
+  ],
+  "photo": "/img/samoussa-pizza.jpg",
+  "intro": "",
+  "ingredients": "des galettes wrap\nKetchup\nJambon\nGruyère\n1 oeufs",
+  "preparation": "Couper des bandes dans la galette wrap\nEtaller du ketchup\nAjouter du jambon et du gruyère ou autres ingrédients\nPlier en samoussa\nTremper dans l'oeuf battu et faire dorer dans une poêle.",
+  "source": "https://babayecuisine.canalblog.com/archives/2023/10/22/40082236.html"
+}

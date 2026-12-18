@@ -1,0 +1,7 @@
+# Généré à chaque mise en ligne par scripts/build.mjs
+public/recettes.json
+# Ancienne version du site pour Claude et outils ponctuels (pas mis en ligne)
+version-claude/
+photos-canalblog.html
+.DS_Store
+.claude/

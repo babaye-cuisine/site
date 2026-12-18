@@ -1,0 +1,10 @@
+# Mise en ligne sur Netlify : assemble les recettes puis publie le dossier public/
+[build]
+  command = "node scripts/build.mjs"
+  publish = "public"
+
+# L'admin ne doit pas être mise en cache trop longtemps
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"

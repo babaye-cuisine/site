@@ -1,0 +1,18 @@
+{
+  "titre": "Croque Pizza",
+  "date": "2019-05-10",
+  "rubriques": [
+    "Entrée › Bouchées, wraps & prez indiv"
+  ],
+  "airfryer": false,
+  "mots_cles": [
+    "tomate",
+    "chevre",
+    "croque pizza"
+  ],
+  "photo": "/img/croque-pizza.jpg",
+  "intro": "",
+  "ingredients": "Des tranches de pain de mie\nSauce tomate à pizza ou faire une sauce tomate avec oignon, sel , poivre, herbe de provence\nTranches de Jambon\nBuche de chevre\nGruyère",
+  "preparation": "Préchuaffer le four à 180 degrés\nSur une plaque mettre des tranches de pain de mie, répartir de la sauce tomate\nAjouter le jambon et le fromage de chèvre et gruyère\nEnfourner pendant 15 min\nDeguster avec une salade",
+  "source": "https://babayecuisine.canalblog.com/archives/2019/05/10/37327270.html"
+}

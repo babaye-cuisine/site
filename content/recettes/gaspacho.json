@@ -1,0 +1,22 @@
+{
+  "titre": "Gaspacho",
+  "date": "2026-07-29",
+  "rubriques": [
+    "Entrée › Soupes"
+  ],
+  "airfryer": false,
+  "mots_cles": [
+    "gaspacho",
+    "tomate",
+    "poivron",
+    "feta",
+    "concombre",
+    "soupe",
+    "froide"
+  ],
+  "photo": "/img/gaspacho.jpg",
+  "intro": "",
+  "ingredients": "900 gr de tomates\n300 gr de concombres\n200 gr de poivrons\n60 gr d 'oignons nouveaux\n20 gr d'huile d'olive\n30 gr de vinaigre balsamique\n1 c à c de sel\npoivre\nfêta et basilic pour la déco",
+  "preparation": "Mettre les tomates coupés en 4 dans le bol du thermomix, ajouter le concombre, oignon, poivron coupé en morceaux.\nAjouter l'huile, le vinaigre, sel, poivre.\nMixer 1 min en partant de la vitesse 5 jusqu'à atteindre la vitesse 10.\nRéserver au frais 2H\nVerser dans des bols et parsemer de morceaux de fêta et de feuille de basilic et verser un filet d'huile d'olive.",
+  "source": "https://babayecuisine.canalblog.com/2026/07/gaspacho.html"
+}
